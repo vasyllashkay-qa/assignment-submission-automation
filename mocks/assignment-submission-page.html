@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LMS Assignment Submission Mock</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      color: #1f2937;
+    }
+
+    header {
+      border-bottom: 1px solid #d1d5db;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      color: #12355b;
+      margin-bottom: 4px;
+    }
+
+    .card {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    button {
+      background: #12355b;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0b2744;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    .error {
+      color: #b91c1c;
+    }
+
+    .success {
+      color: #047857;
+    }
+
+    .submission-summary {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-testid="assignment-title">Algebra I — Final Assignment</h1>
+    <p data-testid="assignment-description">
+      Upload your completed assignment file. Supported formats: PDF, DOCX, JPG, PNG. Max file size: 10 MB.
+    </p>
+  </header>
+
+  <main class="card" data-testid="assignment-submission-form">
+    <div class="field">
+      <label for="assignment-file">Assignment file</label>
+      <input
+        id="assignment-file"
+        data-testid="assignment-file-input"
+        type="file"
+        accept=".pdf,.docx,.jpg,.jpeg,.png"
+      />
+    </div>
+
+    <button data-testid="submit-assignment-button" type="button">Submit Assignment</button>
+
+    <p class="message" data-testid="submission-message" aria-live="polite"></p>
+
+    <section class="submission-summary" data-testid="submission-summary" hidden>
+      <strong>Current submission:</strong>
+      <span data-testid="current-submission-file"></span>
+    </section>
+
+    <p data-testid="teacher-notification-status" hidden>Teacher notification sent</p>
+  </main>
+
+  <script>
+    const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
+    const SUPPORTED_EXTENSIONS = ['pdf', 'docx', 'jpg', 'jpeg', 'png'];
+
+    const fileInput = document.querySelector('[data-testid="assignment-file-input"]');
+    const submitButton = document.querySelector('[data-testid="submit-assignment-button"]');
+    const message = document.querySelector('[data-testid="submission-message"]');
+    const summary = document.querySelector('[data-testid="submission-summary"]');
+    const currentFile = document.querySelector('[data-testid="current-submission-file"]');
+    const teacherNotification = document.querySelector('[data-testid="teacher-notification-status"]');
+
+    function showError(text) {
+      message.textContent = text;
+      message.className = 'message error';
+    }
+
+    function showSuccess(text) {
+      message.textContent = text;
+      message.className = 'message success';
+    }
+
+    function getExtension(fileName) {
+      const parts = fileName.toLowerCase().split('.');
+      return parts.length > 1 ? parts.pop() : '';
+    }
+
+    submitButton.addEventListener('click', () => {
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showError('Please select a file before submitting.');
+        return;
+      }
+
+      const extension = getExtension(file.name);
+
+      if (!SUPPORTED_EXTENSIONS.includes(extension)) {
+        showError('Unsupported file type. Please upload PDF, DOCX, JPG, or PNG.');
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE_BYTES) {
+        showError('File size exceeds the 10 MB limit.');
+        return;
+      }
+
+      // The mock keeps one active submission only.
+      // This simulates the LMS requirement where resubmission replaces the previous file.
+      currentFile.textContent = file.name;
+      summary.hidden = false;
+
+      // In the real LMS this would be an email event.
+      // Here it is represented as a stubbed UI state that the test can assert.
+      teacherNotification.hidden = false;
+      teacherNotification.dataset.sent = 'true';
+
+      showSuccess('Assignment submitted successfully.');
+    });
+  </script>
+</body>
+</html>

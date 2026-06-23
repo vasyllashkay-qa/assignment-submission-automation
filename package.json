@@ -1,0 +1,14 @@
+{
+  "name": "assignment-submission-automation",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript automation solution for LMS Assignment Submission feature",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "show-report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.6.0"
+  }
+}

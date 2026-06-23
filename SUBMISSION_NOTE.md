@@ -1,0 +1,3 @@
+# Submission Note
+
+I chose Playwright with TypeScript because it is a strong fit for testing modern web applications and handles file upload scenarios cleanly. Since I do not have access to the real LMS, I used a local mock LMS page with realistic selectors and page behavior instead of relying only on a generic public upload page. The tests focus on the highest-risk parts of the Assignment Submission feature: successful upload, supported and unsupported file validation, file size validation, resubmission, and teacher notification triggering. With more time, I would add real backend/API validation, email inbox verification, role-based permission checks, and broader browser coverage.
